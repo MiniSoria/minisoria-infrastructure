@@ -1,0 +1,26 @@
+# Copy to terraform.tfvars and customize. Never commit real secrets.
+#
+# cp environments/dev/terraform.tfvars.example environments/dev/terraform.tfvars
+
+aws_region   = "us-east-1"
+environment  = "dev"
+project_name = "minisoria"
+
+vpc_cidr           = "10.20.0.0/16"
+availability_zones = ["us-east-1a", "us-east-1b"]
+single_nat_gateway = true
+
+db_instance_class = "db.t4g.micro"
+db_name           = "minisoria"
+db_username       = "minisoria_admin"
+db_password       = "CHANGE_ME_USE_A_STRONG_PASSWORD"
+
+documents_bucket_force_destroy = true
+enable_alb                     = true
+ecs_desired_count              = 1
+
+# Replace with ECR image URIs after building and pushing containers.
+container_image_api       = "123456789012.dkr.ecr.us-east-1.amazonaws.com/minisoria-api:latest"
+container_image_worker    = "123456789012.dkr.ecr.us-east-1.amazonaws.com/minisoria-worker:latest"
+container_image_ingestion = "123456789012.dkr.ecr.us-east-1.amazonaws.com/minisoria-ingestion:latest"
+container_image_agent     = "123456789012.dkr.ecr.us-east-1.amazonaws.com/minisoria-agent:latest"

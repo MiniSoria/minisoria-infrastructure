@@ -1,0 +1,18 @@
+# syntax=docker/dockerfile:1
+# Mini Soria Agent — build context must be repo root (Soria/)
+FROM golang:1.22-alpine AS builder
+RUN apk add --no-cache git ca-certificates
+WORKDIR /src
+
+COPY shared/ shared/
+COPY agent/ agent/
+
+WORKDIR /src/agent
+RUN go mod download
+RUN CGO_ENABLED=0 GOOS=linux go build -ldflags="-s -w" -o /out/agent ./cmd/agent
+
+FROM alpine:3.20
+RUN apk add --no-cache ca-certificates
+COPY --from=builder /out/agent /usr/local/bin/agent
+EXPOSE 8084
+ENTRYPOINT ["/usr/local/bin/agent"]
